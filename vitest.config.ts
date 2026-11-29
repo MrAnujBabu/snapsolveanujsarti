@@ -10,7 +10,6 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
-  server: { fs: { strict: false } },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },

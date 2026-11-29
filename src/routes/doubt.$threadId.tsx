@@ -7,7 +7,7 @@ import { ArrowLeft, FileDown, FileText, PanelBottomOpen, Pause, Play, ScanText }
 import { RESUME_TEXT, isConnectionError, isResumeText, pausedKey } from "@/lib/chat-resume";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import logo from "@/assets/logo.png";
+import logoAsset from "@/assets/logo.png.asset.json";
 import {
   Conversation,
   ConversationContent,
@@ -20,7 +20,7 @@ import { SnapComposer } from "@/components/snap-composer";
 import { compressImage, getThread, pendingFirstMessage, titleFrom, upsertThread } from "@/lib/threads";
 import { AssistantAnswer } from "@/components/assistant-answer";
 import { AnswerFooter } from "@/components/answer-footer";
-import { answerTextFor, councilInputFor, isWorthChecking } from "@/lib/council-input";
+import { answerTextFor, councilInputFor, googleQuestionFor, isWorthChecking } from "@/lib/council-input";
 import { COUNCIL_MODELS, PHOTO_OPEN, splitPhotoReading, wrapPhotoReading } from "@/lib/verify";
 import { ToolStep } from "@/components/tool-step";
 import { ChatControls } from "@/components/chat-controls";
@@ -39,6 +39,8 @@ import { DOC_RE, pdfsToText } from "@/lib/pdf-text";
 import { readDeviceFlag, useAutoVerify, useBoldQuestions, useHideChatWidget, useHideTopBar, useStudyTextSize } from '@/lib/quiz-label-preference';
 import { useQuizStart } from '@/hooks/use-quiz-start';
 import { batchRequestHeaders } from '@/lib/batch-request-headers';
+
+const logo = logoAsset.url;
 
 export const Route = createFileRoute("/doubt/$threadId")({
   head: () => ({
@@ -285,7 +287,11 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
               </div>
             </div>
           )}
-          {messages.map((m, idx) => (
+          {messages.map((m, idx) => {
+            const lastTextPartIndex = m.parts.reduce((lastIndex, part, partIndex) => part.type === "text" ? partIndex : lastIndex, -1);
+            const answerContext = m.role === "assistant" ? councilInputFor(messages, idx) : null;
+            const googleQuestion = m.role === "assistant" ? googleQuestionFor(messages, idx) : "";
+            return (
             <Message key={m.id} from={m.role} className="msg-in">
               {m.role === "assistant" && messages[idx - 1]?.role !== "assistant" && (
                 <div className="mb-1 flex items-center gap-2 pl-1">
@@ -319,6 +325,9 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
                         isAnimating={busy && m.id === last?.id}
                         compact={quiz}
                         boldQuestion={boldQuestions && m.id === quizSource?.id}
+                        question={googleQuestion || answerContext?.question || ""}
+                        ncertParts={m.parts}
+                        showSourceLinks={i === lastTextPartIndex}
                       />
 
                     ) : (
@@ -348,7 +357,8 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
                 );
               })()}
             </Message>
-          ))}
+            );
+          })}
           {!quiz && !busy && last?.role === "assistant" && (
             <div className="msg-in flex flex-wrap gap-2 pl-1" aria-label="Quick follow-ups">
               {["Explain simpler", "Give me a similar MCQ", "NCERT line kahan hai?", "Common trap kya hai?"].map((q) => (

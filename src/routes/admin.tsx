@@ -107,7 +107,7 @@ function SignIn({ onDone }: { onDone: () => void }) {
           if (error) {
             const m = error.message.toLowerCase();
             setErr(m.includes("signups not allowed") || m.includes("signup is disabled") || m.includes("signups are disabled")
-              ? "Naye account abhi band hain. Supabase dashboard → Authentication → Sign In / Providers mein \"Allow new users to sign up\" chalu karein, phir dobara koshish karein."
+              ? "Naye account abhi band hain. Project owner Lovable settings mein sign-up chalu karke phir koshish karein."
               : error.message);
           } else setSent(true);
           return;

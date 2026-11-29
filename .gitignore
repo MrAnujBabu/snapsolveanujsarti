@@ -30,10 +30,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# External hosting and secrets
-.vercel/
-.env
-.env.*
-!.env.example
-*.tsbuildinfo

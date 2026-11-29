@@ -1,6 +1,8 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("katex/dist/katex.min.css?url", () => ({ default: "/katex.min.css" }));
 
 import { routeTree } from "@/routeTree.gen";
 
