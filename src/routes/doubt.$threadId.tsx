@@ -7,7 +7,6 @@ import { ArrowLeft, FileDown, FileText, PanelBottomOpen, Pause, Play, ScanText }
 import { RESUME_TEXT, isConnectionError, isResumeText, pausedKey } from "@/lib/chat-resume";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import logoAsset from "@/assets/logo.png.asset.json";
 import {
   Conversation,
   ConversationContent,
@@ -40,7 +39,7 @@ import { readDeviceFlag, useAutoVerify, useBoldQuestions, useHideChatWidget, use
 import { useQuizStart } from '@/hooks/use-quiz-start';
 import { batchRequestHeaders } from '@/lib/batch-request-headers';
 
-const logo = logoAsset.url;
+const logo = "/icon-192.png";
 
 export const Route = createFileRoute("/doubt/$threadId")({
   head: () => ({
