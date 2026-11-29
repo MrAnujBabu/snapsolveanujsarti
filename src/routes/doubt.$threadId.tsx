@@ -368,7 +368,21 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
               ))}
             </div>
           )}
-          {openQuiz && <QuizActions questionKey={openQuiz.id} options={openQuiz.options} labels={openQuiz.labels} chatHidden={chatHidden} onChatHidden={setChatHidden} onSend={(t) => { if (t === 'stop quiz') setChatHidden(false); void sendMessage({ text: t }, "quiz"); }} />}
+          {openQuiz && (
+            <QuizActions
+              questionKey={openQuiz.id}
+              questionText={openQuiz.text}
+              options={openQuiz.options}
+              labels={openQuiz.labels}
+              chatHidden={chatHidden}
+              onChatHidden={setChatHidden}
+              saveToObsidian
+              onSend={(t) => {
+                if (t === 'stop quiz') setChatHidden(false);
+                void sendMessage({ text: t }, "quiz");
+              }}
+            />
+          )}
           {reading && (
             <div className="msg-in flex items-center gap-3 px-1" role="status">
               <ScanText className="size-4 shrink-0 text-primary" aria-hidden />

@@ -10,3 +10,4 @@
 - [ ] Commit the complete Reader report modernization to GitHub; the original file was restored after an incomplete upload, and the full update remains pending.
 - [x] Check the reported backend issue; preview logs showed 28 successful requests and no runtime exceptions.
 - [ ] Complete live AI, auth, data, and scheduled-sync verification after original records and provider access are supplied.
+- [x] Add and verify the uploaded direct Obsidian Vault quiz-save feature; build and 40 focused tests passed.
