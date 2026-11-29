@@ -40,6 +40,7 @@ import { Route as ApiVisionReadRouteImport } from './routes/api/vision-read'
 import { Route as ApiYoutubeChannelRouteImport } from './routes/api/youtube-channel'
 import { Route as ApiYoutubeHindiRouteImport } from './routes/api/youtube-hindi'
 import { Route as DoubtThreadIdRouteImport } from './routes/doubt.$threadId'
+import { Route as ApiPublicVedantuDailySyncRouteImport } from './routes/api/public/vedantu-daily-sync'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -196,6 +197,12 @@ const DoubtThreadIdRoute = DoubtThreadIdRouteImport.update({
   path: '/doubt/$threadId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicVedantuDailySyncRoute =
+  ApiPublicVedantuDailySyncRouteImport.update({
+    id: '/api/public/vedantu-daily-sync',
+    path: '/api/public/vedantu-daily-sync',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -229,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/api/youtube-channel': typeof ApiYoutubeChannelRoute
   '/api/youtube-hindi': typeof ApiYoutubeHindiRoute
   '/doubt/$threadId': typeof DoubtThreadIdRoute
+  '/api/public/vedantu-daily-sync': typeof ApiPublicVedantuDailySyncRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -262,6 +270,7 @@ export interface FileRoutesByTo {
   '/api/youtube-channel': typeof ApiYoutubeChannelRoute
   '/api/youtube-hindi': typeof ApiYoutubeHindiRoute
   '/doubt/$threadId': typeof DoubtThreadIdRoute
+  '/api/public/vedantu-daily-sync': typeof ApiPublicVedantuDailySyncRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -296,6 +305,7 @@ export interface FileRoutesById {
   '/api/youtube-channel': typeof ApiYoutubeChannelRoute
   '/api/youtube-hindi': typeof ApiYoutubeHindiRoute
   '/doubt/$threadId': typeof DoubtThreadIdRoute
+  '/api/public/vedantu-daily-sync': typeof ApiPublicVedantuDailySyncRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -331,6 +341,7 @@ export interface FileRouteTypes {
     | '/api/youtube-channel'
     | '/api/youtube-hindi'
     | '/doubt/$threadId'
+    | '/api/public/vedantu-daily-sync'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -364,6 +375,7 @@ export interface FileRouteTypes {
     | '/api/youtube-channel'
     | '/api/youtube-hindi'
     | '/doubt/$threadId'
+    | '/api/public/vedantu-daily-sync'
   id:
     | '__root__'
     | '/'
@@ -397,6 +409,7 @@ export interface FileRouteTypes {
     | '/api/youtube-channel'
     | '/api/youtube-hindi'
     | '/doubt/$threadId'
+    | '/api/public/vedantu-daily-sync'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -431,6 +444,7 @@ export interface RootRouteChildren {
   ApiYoutubeChannelRoute: typeof ApiYoutubeChannelRoute
   ApiYoutubeHindiRoute: typeof ApiYoutubeHindiRoute
   DoubtThreadIdRoute: typeof DoubtThreadIdRoute
+  ApiPublicVedantuDailySyncRoute: typeof ApiPublicVedantuDailySyncRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -652,6 +666,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoubtThreadIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/vedantu-daily-sync': {
+      id: '/api/public/vedantu-daily-sync'
+      path: '/api/public/vedantu-daily-sync'
+      fullPath: '/api/public/vedantu-daily-sync'
+      preLoaderRoute: typeof ApiPublicVedantuDailySyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -687,6 +708,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiYoutubeChannelRoute: ApiYoutubeChannelRoute,
   ApiYoutubeHindiRoute: ApiYoutubeHindiRoute,
   DoubtThreadIdRoute: DoubtThreadIdRoute,
+  ApiPublicVedantuDailySyncRoute: ApiPublicVedantuDailySyncRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

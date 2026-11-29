@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  ENHANCE_MAX_SECONDS, animationCost, clipFrames, containerFromName, enabledStudioTools, parseStudioJob,
+  ENHANCE_MAX_BYTES, ENHANCE_MAX_SECONDS, animationCost, clipFrames, containerFromName, enabledStudioTools, parseStudioJob,
   probeIsoVideo, studioTopicFrom,
 } from '@/lib/studio-tools';
 
@@ -28,6 +28,10 @@ describe('ByteDance animation cost', () => {
 
 describe('Topaz clip window', () => {
   const probe = { frameCount: 900, frameRate: 30 };
+
+  it('keeps uploaded clips within the 50 MB source limit', () => {
+    expect(ENHANCE_MAX_BYTES).toBe(50 * 1024 * 1024);
+  });
 
   it(`never sends more than ${ENHANCE_MAX_SECONDS} seconds`, () => {
     expect(clipFrames(probe, 2, 60)).toMatchObject({ start_index: 60, end_index: 659, frames: 600 });

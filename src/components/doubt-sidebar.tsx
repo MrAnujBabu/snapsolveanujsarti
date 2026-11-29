@@ -2,7 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { History, Plus, Trash2, BookOpen, AudioLines, Menu, FileDown, PanelLeftClose, PanelLeftOpen, Search, Youtube, CalendarDays, Globe } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import logo from "@/assets/logo.png";
+import logoAsset from "@/assets/logo.png.asset.json";
 import { deleteThread, loadThreads, type Thread } from "@/lib/threads";
 import { exportAllMarkdown } from "@/lib/export-chat";
 import { groupThreads, threadMeta } from "@/lib/thread-groups";
@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from './ui/sheet';
 import { StudySettings } from './study-settings';
 import { StudioNavLink } from './studio/studio-entry';
+
+const logo = logoAsset.url;
 
 export function DoubtSidebar({ activeId, mobileContent = false }: { activeId?: string | undefined; mobileContent?: boolean }) {
   const [threads, setThreads] = useState<Thread[]>([]);

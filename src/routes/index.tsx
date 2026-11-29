@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Atom, AudioLines, BookOpen, CalendarDays, FlaskConical, Leaf, Repeat2, Youtube } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logoAsset from "@/assets/logo.png.asset.json";
 import { DoubtSidebar, MobileStudyMenu } from "@/components/doubt-sidebar";
 import { SnapComposer } from "@/components/snap-composer";
 import { compressImage, loadThreads, pendingFirstMessage, type Thread } from "@/lib/threads";
@@ -15,6 +15,8 @@ import { ResearchEntryCard } from "@/components/research/research-entry";
 import { getQuizTimer } from "@/lib/memory.functions";
 import { SUBJECT_STARTERS, type SubjectId } from "@/lib/subject-starters";
 import { cn } from "@/lib/utils";
+
+const logo = logoAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({

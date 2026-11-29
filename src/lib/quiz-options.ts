@@ -8,7 +8,21 @@ export function answerableQuiz(message: UIMessage | undefined, quiz: boolean, bu
   const text = message.parts.map(part => part.type === 'text' ? part.text : '').join('\n');
   const options = parseQuizTag(text);
   if (!options) return null;
-  return { id: message.id, options, ...extractQuizOptions(text, options) };
+  const questionText = latestQuizQuestionText(text);
+  const extracted = extractQuizOptions(questionText, options);
+  if (options.length > 0 && !options.every((option) => Boolean(extracted.labels[option]))) return null;
+  return { id: message.id, options, ...extracted };
+}
+
+/** Ignore grading prose and earlier option-like text when a response contains the next numbered quiz. */
+function latestQuizQuestionText(text: string) {
+  let start = -1;
+  for (const match of text.matchAll(/(?:^|\s)(?:\*\*)?Q\s*\d+[.:)](?:\*\*)?(?=\s)/giu)) {
+    const matchStart = match.index ?? 0;
+    const leadingWhitespace = match[0].search(/\S/u);
+    start = matchStart + Math.max(0, leadingWhitespace);
+  }
+  return start < 0 ? text : text.slice(start);
 }
 
 /**
