@@ -1,11 +1,21 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
 import { shouldUseBackup, fetchHindiSpeech, speechState, setYouTubeVoiceEngine, BACKUP_VOICE, SARVAM_RETRY_MS } from './youtube-speech';
+import { setSarvamAvailable } from './sarvam-status';
 import { SARVAM_VOICES } from './sarvam-speech';
 
 const ok = () => new Response('data: {}\n\n', { status: 200 });
 
 describe('YouTube Hindi backup voice', () => {
-  beforeEach(() => { speechState.useBackup = false; speechState.backupUntil = 0; speechState.forceBackup = false; });
+  beforeEach(() => {
+    speechState.useBackup = false;
+    speechState.backupUntil = 0;
+    speechState.forceBackup = false;
+    setSarvamAvailable(true);
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setSarvamAvailable(null);
+  });
   it('switches to the Lovable voice when Sarvam credits run out', () => expect(shouldUseBackup(402)).toBe(true));
   it('switches on Sarvam outage or network loss', () => {
     expect(shouldUseBackup(503)).toBe(true);

@@ -33,3 +33,4 @@ use the editor.
 
 - Keep migrated SnapSolve pages in TanStack file routes and server work in server functions or route handlers, preserving generated Cloud auth wiring so the app remains compatible with its Worker runtime.
 - Keep NCERT reference parsing and quiz question extraction in browser-safe pure helpers, because citation display and option boundaries need deterministic tests.
+- Keep Vercel's Nitro preset in a separate Vite config so the default Lovable build stays host-independent.

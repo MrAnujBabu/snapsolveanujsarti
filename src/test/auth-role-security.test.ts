@@ -1,36 +1,32 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-const schemaMigration = readFileSync(
-  resolve(process.cwd(), 'drizzle/migrations/0000_migrate_snapsolve_schema.sql'),
+// The database migrations belong to the user's own Supabase project and are not in this checkout.
+const authMiddleware = readFileSync(
+  resolve(process.cwd(), 'src/integrations/supabase/auth-middleware.ts'),
   'utf8',
 );
-const securityMigration = readFileSync(
-  resolve(process.cwd(), 'drizzle/migrations/0002_tighten_role_security.sql'),
+const memoryFunctions = readFileSync(
+  resolve(process.cwd(), 'src/lib/memory.functions.ts'),
   'utf8',
 );
 
-function functionBody(sql: string, name: string) {
-  const start = sql.indexOf(`CREATE FUNCTION public.${name}`);
-  if (start < 0) throw new Error(`Missing database function: ${name}`);
-  const end = sql.indexOf('$$;', start);
-  if (end < 0) throw new Error(`Missing function terminator: ${name}`);
-  return sql.slice(start, end + 3);
-}
+describe('application role security', () => {
+  it('derives server identity only from a verified bearer token', () => {
+    expect(authMiddleware).toContain("await supabase.auth.getClaims(token)");
+    expect(authMiddleware).toContain('if (error || !data?.claims)');
+    expect(authMiddleware).toContain('userId: data.claims.sub');
+  });
 
-it('grants the owner admin role only after email verification', () => {
-  const body = functionBody(schemaMigration, 'grant_owner_admin');
-  expect(body).toMatch(/NEW\.email_confirmed_at\s+IS\s+NOT\s+NULL/);
-  expect(body).toMatch(/lower\(coalesce\(NEW\.email,\s*''\)\)\s*=\s*'[^']+@[^']+'/i);
-});
+  it('requires authenticated server middleware before protected memory actions', () => {
+    const guardedFunctions = memoryFunctions.match(/\.middleware\(\[requireSupabaseAuth\]\)/g) ?? [];
+    expect(guardedFunctions).toHaveLength(10);
+  });
 
-it('checks roles only for the signed-in person without elevated execution', () => {
-  expect(functionBody(securityMigration, 'has_role')).toMatch(/_user_id\s*=\s*auth\.uid\(\)/i);
-  expect(securityMigration).toMatch(/SECURITY\s+INVOKER/i);
-});
-
-it('keeps AI status and saved-key tables closed to browser accounts', () => {
-  expect(securityMigration).toMatch(/ai_pause_state_server_only[\s\S]*?USING\s*\(false\)\s+WITH\s+CHECK\s*\(false\)/i);
-  expect(securityMigration).toMatch(/ai_provider_keys_server_only[\s\S]*?USING\s*\(false\)\s+WITH\s+CHECK\s*\(false\)/i);
+  it('checks the caller’s server-verified user ID and denies errors or non-admins', () => {
+    expect(memoryFunctions).toContain('supabase.rpc("has_role", { _user_id: userId, _role: "admin" })');
+    expect(memoryFunctions).toContain('if (error || !data) throw new Error("Access denied")');
+    expect(memoryFunctions).toContain('context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" })');
+  });
 });

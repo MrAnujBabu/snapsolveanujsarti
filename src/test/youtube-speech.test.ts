@@ -1,9 +1,19 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { afterEach, describe, it, expect, vi, beforeEach } from 'vitest';
 import { fetchHindiSpeech, speechState, shouldUseBackup } from '@/lib/youtube-speech';
+import { setSarvamAvailable } from '@/lib/sarvam-status';
 
 const ok = () => new Response('data: {}\n\n', { status: 200 });
 describe('YouTube Hindi speech backup', () => {
-  beforeEach(() => { speechState.useBackup = false; speechState.forceBackup = false; });
+  beforeEach(() => {
+    speechState.useBackup = false;
+    speechState.backupUntil = 0;
+    speechState.forceBackup = false;
+    setSarvamAvailable(true);
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setSarvamAvailable(null);
+  });
   it('switches to the backup voice when Sarvam credits run out (402)', async () => {
     const f = vi.fn().mockResolvedValueOnce(Response.json({ error: 'credits' }, { status: 402 })).mockResolvedValue(ok());
     vi.stubGlobal('fetch', f);
