@@ -18,6 +18,7 @@ import { isAiCancellation } from '@/lib/ai/cancellation';
 import { findRecovery, isStuckTurn, messageText } from '@/lib/learning/signals';
 import { formatLessons, isHoldout, pickLessons } from '@/lib/learning/lessons';
 import { learnFromRecovery, loadActiveLessons, noteAgentFeedback, recordLessonTurn } from '@/lib/learning/lessons.server';
+import { getQuizPhaseInstruction, type QuizPhase } from '@/lib/quiz-flow';
 
 const REPORT_NOTE = `\n\n## Report real blockers (allowed in every mode)\nIf a tool keeps failing, a capability you need is missing, or your instructions conflict so you cannot help the student properly, call report_problem once with a short, specific note (what you tried, what broke, what would have helped), then keep helping. Never use it when things worked, and never mention it to the student.`;
 
@@ -100,7 +101,7 @@ export const Route = createFileRoute("/api/chat")({
         if (!apiKey) {
           return new Response(encodeAiFailure({ kind: 'configuration', message: 'AI is not configured for this workspace. Ask the workspace owner to restore the Lovable AI connection.', status: 503 }), { status: 503 });
         }
-        let body: { messages?: UIMessage[]; mode?: string; model?: string; effort?: string; search?: boolean; rag?: string; batch?: boolean } | null;
+        let body: { messages?: UIMessage[]; mode?: string; model?: string; effort?: string; search?: boolean; rag?: string; batch?: boolean; quizPhase?: QuizPhase } | null;
         try {
           body = await request.json();
         } catch (error) {
@@ -108,6 +109,9 @@ export const Route = createFileRoute("/api/chat")({
           return Response.json({ error: "Invalid request." }, { status: 400 });
         }
         if (!body || typeof body !== "object") return Response.json({ error: "Invalid request." }, { status: 400 });
+        if (body.quizPhase !== undefined && (body.mode !== "quiz" || !["start", "grade", "next"].includes(body.quizPhase))) {
+          return Response.json({ error: "Invalid quiz stage." }, { status: 400 });
+        }
         if (body.batch === true) {
           const { authorizeBatchContext } = await import('@/lib/vedantu/context-auth.server');
           const denied = await authorizeBatchContext(request);
@@ -206,7 +210,7 @@ export const Route = createFileRoute("/api/chat")({
 
         const systemPrompt = (memory
           ? `${basePrompt}\n\n## Teacher memory (from the admin — follow it: syllabus scope, known mistake patterns, habits to reinforce or correct)\n${memory}`
-          : basePrompt) + REPORT_NOTE + lessonBlock;
+          : basePrompt) + REPORT_NOTE + lessonBlock + getQuizPhaseInstruction(body.quizPhase);
         // Page-read outcomes go to the browser as transient data parts (reliability tracking only:
         // never saved in the conversation, never shown to the model). Reads before the stream opens wait here.
         const pendingReads: ReadOutcome[] = [];
