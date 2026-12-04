@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireSupabaseAuth } from "@/lib/supabase-auth-middleware";
 
 const EMBED_MODEL = "google/gemini-embedding-2";
 const GATEWAY = "https://ai.gateway.lovable.dev/v1/embeddings";

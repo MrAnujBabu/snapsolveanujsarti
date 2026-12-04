@@ -125,6 +125,29 @@ it('a heartbeat timeout remains a failure after final cleanup, not a successful 
   expect(hook.result.current.finalized).toBe(true);
   expect(Socket.latest.send.mock.calls.filter(([data]) => JSON.parse(data).type === 'app.start')).toHaveLength(1);
 });
+
+it('explains a heartbeat timeout after the screen was locked even if the page resumed first', async () => {
+  const hook = await call();
+  Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+  act(() => document.dispatchEvent(new Event('visibilitychange')));
+  Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+  act(() => document.dispatchEvent(new Event('visibilitychange')));
+  act(() => Socket.latest.receive({ type: 'gateway.session.closing', reason: 'heartbeat_timeout' }));
+  act(() => Socket.latest.receive({ type: 'session.closed', reason: 'heartbeat_timeout', usage: { seconds: 20 } }));
+  expect(hook.result.current.status).toBe('closed');
+  expect(hook.result.current.error).toBe('Phone screen lock or app background paused the voice connection. Voice only stays active in the background briefly; keep this page open for long calls. Start a new call if it ended.');
+});
+
+it('explains credit-limit closures from the gateway instead of showing a generic disconnect', async () => {
+  const hook = await call();
+  act(() => Socket.latest.receive({
+    type: 'gateway.session.closing',
+    error: { message: 'Voice stopped because the workspace is out of credits or reached a spending limit.' },
+  }));
+  expect(hook.result.current.error).toBe('Voice call ended because the workspace may be out of credits or its spending limit was reached. Check the workspace credits or spending limit, then start a new call.');
+  expect(hook.result.current.status).toBe('stopping');
+});
+
 it('observes question playback when quiz is enabled after the call starts', async () => {
   let level = 0.1;
   class ObservedSpeaker extends Speaker {

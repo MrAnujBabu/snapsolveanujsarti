@@ -21,6 +21,7 @@ export type Database = {
           stuck: number
           turns: number
         }
+        ComputedFields: never
         Insert: {
           day: string
           recovered?: number
@@ -47,6 +48,7 @@ export type Database = {
           status: string
           tool: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           count?: number
@@ -89,6 +91,7 @@ export type Database = {
           subject: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           example?: string
@@ -133,6 +136,7 @@ export type Database = {
           quiz_timer_seconds: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brain?: string
           default_mode?: string
@@ -156,6 +160,7 @@ export type Database = {
           message: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           kind: string
@@ -182,6 +187,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           ciphertext: string
           iv: string
@@ -224,6 +230,7 @@ export type Database = {
           tracker_type: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string
@@ -270,6 +277,7 @@ export type Database = {
           topic: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           chapter_key: string
           content: string
@@ -297,6 +305,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           display_name?: string
@@ -317,6 +326,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -339,6 +349,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fetched_at?: string
@@ -377,6 +388,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attended_seconds?: number
           batch_id?: string
@@ -424,7 +436,7 @@ export type Database = {
       vedantu_courses: {
         Row: {
           banner_url: string | null
-          batches: Json
+          batches: NonNullable<Json>
           bundle_id: string
           classroom_id: string
           course_type: string
@@ -432,16 +444,17 @@ export type Database = {
           enrollment_id: string
           language: string
           last_accessed_at: string | null
-          stats: Json
+          stats: NonNullable<Json>
           status: string
           synced_at: string | null
           title: string
           updated_at: string
           valid_till: string | null
         }
+        ComputedFields: never
         Insert: {
           banner_url?: string | null
-          batches?: Json
+          batches?: NonNullable<Json>
           bundle_id: string
           classroom_id: string
           course_type?: string
@@ -449,7 +462,7 @@ export type Database = {
           enrollment_id: string
           language?: string
           last_accessed_at?: string | null
-          stats?: Json
+          stats?: NonNullable<Json>
           status?: string
           synced_at?: string | null
           title: string
@@ -458,7 +471,7 @@ export type Database = {
         }
         Update: {
           banner_url?: string | null
-          batches?: Json
+          batches?: NonNullable<Json>
           bundle_id?: string
           classroom_id?: string
           course_type?: string
@@ -466,7 +479,7 @@ export type Database = {
           enrollment_id?: string
           language?: string
           last_accessed_at?: string | null
-          stats?: Json
+          stats?: NonNullable<Json>
           status?: string
           synced_at?: string | null
           title?: string
@@ -477,7 +490,7 @@ export type Database = {
       }
       vedantu_sync_state: {
         Row: {
-          counts: Json
+          counts: NonNullable<Json>
           created_at: string
           finished_at: string | null
           id: string
@@ -488,8 +501,9 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          counts?: Json
+          counts?: NonNullable<Json>
           created_at?: string
           finished_at?: string | null
           id?: string
@@ -501,7 +515,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          counts?: Json
+          counts?: NonNullable<Json>
           created_at?: string
           finished_at?: string | null
           id?: string
@@ -537,6 +551,7 @@ export type Database = {
           total_marks: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string | null
           closes_at?: string | null
@@ -598,7 +613,7 @@ export type Database = {
           confirmed_seconds: number | null
           created_at: string
           credit_total: number | null
-          documents: Json
+          documents: NonNullable<Json>
           ended_at: string | null
           finalized: boolean
           id: string
@@ -611,13 +626,14 @@ export type Database = {
           updated_at: string
           voice: string
         }
+        ComputedFields: never
         Insert: {
           accent?: string
           answer_count?: number
           confirmed_seconds?: number | null
           created_at?: string
           credit_total?: number | null
-          documents?: Json
+          documents?: NonNullable<Json>
           ended_at?: string | null
           finalized?: boolean
           id: string
@@ -636,7 +652,7 @@ export type Database = {
           confirmed_seconds?: number | null
           created_at?: string
           credit_total?: number | null
-          documents?: Json
+          documents?: NonNullable<Json>
           ended_at?: string | null
           finalized?: boolean
           id?: string

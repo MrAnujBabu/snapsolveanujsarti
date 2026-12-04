@@ -1,7 +1,8 @@
+import { AdminSignIn, AccountControls } from "@/components/admin-auth";
+import { getSignedInUser } from "@/lib/session-token";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { supabase } from "@/integrations/supabase/client";
 import { amIAdmin } from "@/lib/memory.functions";
 import {
   getBatchOverview,
@@ -44,6 +45,7 @@ function istTime(iso: string | null, opts: Intl.DateTimeFormatOptions = {}) {
 
 function BatchPage() {
   const [state, setState] = useState<"loading" | "out" | "denied" | "in">("loading");
+  const [email, setEmail] = useState<string | null>(null);
   const [data, setData] = useState<Overview | null>(null);
   const [loadErr, setLoadErr] = useState("");
   const [syncMsg, setSyncMsg] = useState("");
@@ -54,8 +56,9 @@ function BatchPage() {
   const loadAits = useServerFn(getAitsSchedule);
 
   const refresh = async () => {
-    const { data: u } = await supabase.auth.getUser();
-    if (!u.user) return setState("out");
+    const user = await getSignedInUser();
+    setEmail(user?.email ?? null);
+    if (!user) return setState("out");
     try {
       if (!(await check()).admin) return setState("denied");
       setState("in");
@@ -84,17 +87,16 @@ function BatchPage() {
     }
   };
 
-  const signOut = async () => { await supabase.auth.signOut(); setState("out"); };
-
+  
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="flex items-center justify-between border-b border-border px-6 py-4">
         <Link to="/" className="font-display text-xl">SnapSolve <span className="text-muted-foreground text-base">· Mera Batch</span></Link>
-        {state === "in" || state === "denied" ? <Button variant="ghost" size="sm" onClick={signOut}>Sign out</Button> : null}
+        {state === "in" || state === "denied" ? <AccountControls email={email} path="/batch" onSignedOut={() => setState("out")} /> : null}
       </header>
       <main className="mx-auto max-w-4xl px-6 py-8">
         {state === "loading" && <p className="text-muted-foreground">Loading…</p>}
-        {state === "out" && <SignIn onDone={refresh} />}
+        {state === "out" && <AdminSignIn path="/batch" onSignedIn={refresh} />}
         {state === "denied" && <p className="text-destructive">Access denied — this account is not an admin.</p>}
         {state === "in" && (
           <div className="space-y-8">
@@ -107,30 +109,6 @@ function BatchPage() {
         )}
       </main>
     </div>
-  );
-}
-
-function SignIn({ onDone }: { onDone: () => void }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [err, setErr] = useState("");
-  const [busy, setBusy] = useState(false);
-  return (
-    <form
-      className="mx-auto mt-10 max-w-sm space-y-3 rounded-xl border border-border bg-card p-6"
-      onSubmit={async (e) => {
-        e.preventDefault(); setBusy(true); setErr("");
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        setBusy(false);
-        if (error) setErr(error.message === "Invalid login credentials" ? "Galat email ya password." : error.message); else onDone();
-      }}
-    >
-      <h1 className="font-display text-2xl">Admin sign in</h1>
-      <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-      <Input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-      {err && <p className="text-sm text-destructive">{err}</p>}
-      <Button type="submit" className="w-full" disabled={busy}>{busy ? "Please wait…" : "Sign in"}</Button>
-    </form>
   );
 }
 

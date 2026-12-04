@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import { requireSupabaseAuth } from '@/lib/supabase-auth-middleware';
 import { z } from 'zod';
 import { lessonFingerprint } from './lessons';
 

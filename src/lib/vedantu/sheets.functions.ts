@@ -3,7 +3,7 @@
  * The sheets module is imported lazily so it never ships to the client bundle.
  */
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireSupabaseAuth } from "@/lib/supabase-auth-middleware";
 import type { AitsSchedule } from "./sheets.server";
 
 type Ctx = { supabase: any; userId: string };

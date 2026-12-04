@@ -5,7 +5,7 @@
  * they never ship to the client bundle.
  */
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireSupabaseAuth } from "@/lib/supabase-auth-middleware";
 
 type Ctx = { supabase: any; userId: string };
 

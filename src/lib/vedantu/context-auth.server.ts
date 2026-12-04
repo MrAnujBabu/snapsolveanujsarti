@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 
 export type BatchAuthResult = { ok: true } | { ok: false; status: 401 | 403 | 503; error: string };
 
-/** Verifies a Supabase access token belongs to an admin. Never logs the token. */
+/** Verifies a Lovable Cloud access token belongs to an admin. Never logs the token. */
 export async function authorizeBatchToken(token: string | null | undefined): Promise<BatchAuthResult> {
   if (!token) return { ok: false, status: 401, error: 'Mera Batch ke liye admin sign in karein.' };
   const url = process.env['SUPABASE_URL'];
@@ -10,12 +10,12 @@ export async function authorizeBatchToken(token: string | null | undefined): Pro
   if (!url || !key) return { ok: false, status: 503, error: 'Batch access is not configured.' };
   const client = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
-    global: { headers: { Authorization: `Bearer ${token}` } },
+    accessToken: async () => token,
   });
-  const { data, error } = await client.auth.getUser(token);
-  if (error || !data.user) return { ok: false, status: 401, error: 'Mera Batch ke liye admin sign in karein.' };
-  const role = await client.rpc('has_role', { _user_id: data.user.id, _role: 'admin' });
-  if (role.error || role.data !== true) return { ok: false, status: 403, error: 'Mera Batch sirf admin ke liye hai.' };
+  // RLS only returns the caller's own role rows, so the database itself validates the token.
+  const { data, error } = await client.from('user_roles').select('role').eq('role', 'admin').limit(1);
+  if (error) return { ok: false, status: 401, error: 'Mera Batch ke liye admin sign in karein.' };
+  if (!data || data.length === 0) return { ok: false, status: 403, error: 'Mera Batch sirf admin ke liye hai.' };
   return { ok: true };
 }
 

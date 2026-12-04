@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createAnthropic } from "@ai-sdk/anthropic";
+import { tutorModel, tutorProviderOptions } from "@/lib/ai/tutor-provider.server";
 import { convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, stepCountIs, streamText, type UIMessage } from "ai";
 import type { ReadOutcome } from "@/lib/crawl4ai/read-outcome";
 import { createAgentTools } from "@/lib/agent/tools.server";
@@ -137,10 +137,9 @@ export const Route = createFileRoute("/api/chat")({
         if (paused) return new Response(encodeAiFailure({ kind: paused.kind === 'credits' ? 'credits' : 'denied', message: paused.message, status: paused.kind === 'credits' ? 402 : 403 }), { status: paused.kind === 'credits' ? 402 : 403 });
         if (providerPause) return new Response(encodeAiFailure({ kind: 'denied', message: providerPause.message, status: 403 }), { status: 403 });
         const gateway = createLovableAiGatewayRunIdFetch(getLovableAiGatewayRunId(request));
-        const anthropic = createAnthropic({
+        const model = tutorModel(selected.id, {
           baseURL: "https://ai.gateway.lovable.dev/v1",
           apiKey,
-          headers: { "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
           fetch: async (input, init) => {
             const response = await gateway.fetch(input, init);
             if (!response.ok) {
@@ -213,8 +212,8 @@ export const Route = createFileRoute("/api/chat")({
         const pendingReads: ReadOutcome[] = [];
         let sendRead = (o: ReadOutcome) => { pendingReads.push(o); };
         const result = streamText({
-          model: anthropic(selected.id),
-          ...(selected.effort ? { providerOptions: { anthropic: { thinking: { type: 'adaptive' }, effort: resolveEffort(body.effort ?? 'high') } } } : {}),
+          model,
+          providerOptions: tutorProviderOptions(selected.id, resolveEffort(body.effort ?? 'medium'), selected.effort),
           // Cache the large stable prefix (rules + memory) and the conversation so far; later turns re-read it cheaply.
           system: [{ role: 'system', content: systemPrompt, providerOptions: { anthropic: { cacheControl: { type: 'ephemeral' } } } }],
           messages: markLastForCache(await convertToModelMessages(body.mode === 'quiz' ? trimQuizHistory(messages) : messages)),

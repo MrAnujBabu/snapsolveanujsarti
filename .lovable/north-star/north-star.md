@@ -1,9 +1,9 @@
 <!-- Lovable wrote this file; it is not part of your task. Keep it, and ask the user before deleting or reverting it. -->
 
-# ध्रुवतारा
+# Dhruv tara
 
-छात्र अपने doubts दूर करें और exam का syllabus पक्का कर लें
+Students ke doubts solve hon aur jo padh rahe hain woh samajh aaye
 
-## मापदंड
+## Maapdand
 
-हर दिन tutor द्वारा जवाब दिए गए doubts
+Har din tutor dwara poore jawab diye gaye doubts

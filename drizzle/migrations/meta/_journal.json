@@ -1,27 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1794101997868,
-      "tag": "0000_restore_snapsolve_schema_v2",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1794102094557,
-      "tag": "0001_grants_voice_vedantu_ncert",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1794365498841,
-      "tag": "0002_snapsolve_base",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }
