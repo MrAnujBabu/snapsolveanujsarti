@@ -19,5 +19,6 @@ export default defineConfig({
   vite: {
     plugins: [liveVoiceDev()],
     optimizeDeps: { include: ["use-stick-to-bottom"] },
+    build: { chunkSizeWarningLimit: 2500 },
   },
 });
