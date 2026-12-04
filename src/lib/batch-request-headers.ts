@@ -1,13 +1,9 @@
-import { supabase } from '@/integrations/supabase/client';
+import { getAccessToken } from '@/lib/session-token';
 import { readDeviceFlag } from '@/lib/quiz-label-preference';
 
 export async function batchRequestHeaders(): Promise<Record<string, string>> {
   if (!readDeviceFlag('snapsolve.batch-context', false)) return {};
-  // No database on this host means no admin session; the tutor still answers without batch context.
-  try {
-    const { data } = await supabase.auth.getSession();
-    return data.session ? { Authorization: `Bearer ${data.session.access_token}` } : {};
-  } catch {
-    return {};
-  }
+  // No admin session means the tutor still answers without batch context.
+  const token = await getAccessToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
 }

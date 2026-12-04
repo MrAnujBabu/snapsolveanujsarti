@@ -1,4 +1,4 @@
-import { createAnthropic } from "@ai-sdk/anthropic";
+import { tutorModel, tutorProviderOptions } from "@/lib/ai/tutor-provider.server";
 import { spellOutNumbers } from "@/lib/spoken-numbers";
 import { stepCountIs, streamText, tool, type ModelMessage } from "ai";
 import process from "node:process";
@@ -279,10 +279,9 @@ export async function answerQuestion(
   signal.throwIfAborted();
   const paused = await currentPause(config.backendModel);
   if (paused) throw new Error(paused.message);
-  const provider = createAnthropic({
+  const model = tutorModel(config.backendModel, {
     baseURL: gatewayAPIBase(config.baseURL),
     apiKey: config.key,
-    headers: { "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
     fetch: async (input, init) => {
       const response = await fetch(input, init);
       if (!response.ok) {
@@ -298,7 +297,7 @@ export async function answerQuestion(
   const kept = new WeakSet<object>();
   consumeInput();
   const result = streamText({
-    model: provider(config.backendModel),
+    model,
     maxOutputTokens: CLAUDE_OUTPUT_BUDGET,
     abortSignal: signal,
     maxRetries: 0,
@@ -327,7 +326,7 @@ export async function answerQuestion(
     },
     providerOptions: {
       // Bank questions only need copying and grading against a known key: answer quickly.
-      anthropic: resolveModel(config.backendModel)?.effort === false ? {} : { thinking: { type: "adaptive" }, effort: prefs.effort },
+      ...tutorProviderOptions(config.backendModel, prefs.effort, resolveModel(config.backendModel)?.effort !== false),
     },
     system:
       "Help a spoken NEET 2027 tutor answer the latest student question (Physics, Chemistry, Biology; follow NCERT). " +

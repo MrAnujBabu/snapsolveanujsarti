@@ -1,14 +1,10 @@
 [
- {"capability":"code","source":"github MrAnujBabu/snapsolveanujsarti","outcome":"migrate","status":"verified","next_action":"none; typecheck + 705 tests pass, pages load"},
- {"capability":"schema","source":"supabase/migrations (replayed via drizzle journal)","outcome":"migrate","status":"verified","next_action":"none; 12 tables present"},
- {"capability":"storage bucket","source":"agent-memory","outcome":"migrate","status":"verified","next_action":"bucket created private 25MB"},
- {"capability":"records","source":"old Lovable Cloud database","outcome":"migrate","status":"pending","next_action":"user exports old project's data (CSV/JSON per table)"},
- {"capability":"auth identities","source":"old Lovable Cloud auth","outcome":"migrate","status":"pending","next_action":"owner signs up again at /admin (owner email auto-gets admin) or provides user export"},
- {"capability":"storage file bytes","source":"agent-memory files","outcome":"migrate","status":"pending","next_action":"user re-uploads admin files"},
- {"capability":"GitHub API connector","source":"connector","outcome":"preserve","status":"verified","next_action":"linked"},
- {"capability":"other connectors","source":"Firecrawl, Parallel, Perplexity, Google Sheets, Telegram, Sarvam","outcome":"preserve","status":"pending","next_action":"link when user confirms"},
- {"capability":"secrets","source":"VEDANTU_LOGIN_ID, VEDANTU_PASSWORD, STUDIO_TELEGRAM_SIGNING_KEY","outcome":"preserve","status":"pending","next_action":"secure secret form when user is ready"},
- {"capability":"schedules","source":"GitHub Action vedantu-daily-sync","outcome":"preserve","status":"blocked","next_action":"Action targets old database; service key not available on Lovable Cloud"},
- {"capability":"git sync","source":"existing GitHub repo","outcome":"cutover","status":"blocked","next_action":"Lovable Git sync cannot link an existing repo; it can create a new one"},
- {"capability":"verification","source":"-","outcome":"verify","status":"partial","next_action":"live AI chat, sign-in and admin not exercised"}
+ {"capability":"code","source":"code archive","outcome":"migrate","status":"verified","next_action":"none; typecheck clean, tests pass, home and admin load"},
+ {"capability":"schema","source":"supabase/migrations (adapted: no auth.users links)","outcome":"migrate","status":"blocked","next_action":"backend paused; resume, then apply .lovable/migrate-external-project/pending-schema.sql"},
+ {"capability":"storage bucket","source":"agent-memory","outcome":"migrate","status":"blocked","next_action":"create private 25MB bucket after resume"},
+ {"capability":"records","source":"old database","outcome":"migrate","status":"pending","next_action":"user provides CSV/JSON exports"},
+ {"capability":"auth identities","source":"email/password accounts","outcome":"migrate","status":"pending","next_action":"Lovable Auth in place; owner email gets admin on sign-in; sign-in not exercised"},
+ {"capability":"storage file bytes","source":"agent-memory files","outcome":"migrate","status":"pending","next_action":"user re-uploads files"},
+ {"capability":"secrets","source":"SARVAM_API_KEY, VEDANTU_LOGIN_ID, VEDANTU_PASSWORD, STUDIO_TELEGRAM_SIGNING_KEY","outcome":"preserve","status":"pending","next_action":"secure secret form before verification"},
+ {"capability":"schedules","source":"GitHub Action vedantu-daily-sync","outcome":"preserve","status":"blocked","next_action":"targets old database"}
 ]

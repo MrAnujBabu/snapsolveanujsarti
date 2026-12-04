@@ -5,7 +5,7 @@
  * keeps two syncs from running at once.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database, Json } from "@/integrations/supabase/types";
+import type { Database } from "@/integrations/supabase/types";
 import { VedantuError } from "./api.server";
 
 type Admin = SupabaseClient<Database>;
@@ -87,7 +87,7 @@ export async function finishSync(admin: Admin, leaseId: string, result: { ok: bo
       status: result.ok ? "ok" : "error",
       finished_at: new Date().toISOString(),
       message: result.message.slice(0, 500),
-      ...(result.counts ? { counts: result.counts as Json } : {}),
+      ...(result.counts ? { counts: result.counts } : {}),
       lease_id: null,
       lease_until: null,
     })

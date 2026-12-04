@@ -233,6 +233,7 @@ function createLiveVoice(options: LiveOptions) {
   let deadline: ReturnType<typeof setTimeout> | undefined;
   let cancelGathering: (() => void) | undefined;
   let lastAck = 0;
+  let backgroundedSinceLastAck = false;
   let lastHeartbeat = 0;
   let mediaLostAt = 0;
   let answerReceived = false;
@@ -421,19 +422,27 @@ function createLiveVoice(options: LiveOptions) {
     stop();
   }
 
-  function reportUnexpectedClosure(reason?: string) {
+  function reportUnexpectedClosure(reason?: string, detail?: string) {
     if (state === "stopping" || state === "closed") return;
+    const suspendedDuringCall = document.visibilityState === 'hidden' || backgroundedSinceLastAck;
     const messages: Record<string, string> = {
       startup_timeout: "Voice startup timed out. Start a new call to retry.",
       initial_heartbeat_timeout: "Voice media did not connect. Start a new call to retry.",
-      heartbeat_timeout: document.visibilityState === 'hidden' ? "The phone suspended the voice connection while the screen was off. Return to this page and start a new call." : "Voice connection was lost. Start a new call to retry.",
+      heartbeat_timeout: suspendedDuringCall
+        ? "Phone screen lock or app background paused the voice connection. Voice only stays active in the background briefly; keep this page open for long calls. Start a new call if it ended."
+        : "Voice connection was lost. Start a new call to retry.",
       gateway_shutdown: "The voice service restarted. Start a new call to reconnect.",
       inactivity_timeout: "The voice call ended after inactivity.",
       duration_limit: "The voice call reached its duration limit. Start a new call to continue.",
     };
+    const closureDetails = `${reason ?? ""} ${detail ?? ""}`;
+    const creditLimit = /out of credits|insufficient credits|not enough credits|spending limit/i.test(closureDetails);
+    const message = creditLimit
+      ? "Voice call ended because the workspace may be out of credits or its spending limit was reached. Check the workspace credits or spending limit, then start a new call."
+      : messages[reason ?? ""] ?? "The voice call ended unexpectedly. Start a new call to retry.";
     options.onEvent({
       type: "app.error",
-      error: { message: messages[reason ?? ""] ?? "The voice call ended unexpectedly. Start a new call to retry." },
+      error: { message },
     });
   }
 
@@ -515,7 +524,10 @@ function createLiveVoice(options: LiveOptions) {
       void wakeLock?.release().catch(() => {});
       wakeLock = undefined;
       // Tell the relay before the OS suspends the page so it can hold the call.
-      if (state === "active") send({ type: "app.background" });
+      if (state === "active") {
+        backgroundedSinceLastAck = true;
+        send({ type: "app.background" });
+      }
       return;
     }
     if (document.visibilityState === "visible" && state === "active") {
@@ -634,12 +646,13 @@ function createLiveVoice(options: LiveOptions) {
           activate();
         } else if (event.type === "gateway.heartbeat.ack") {
           lastAck = Date.now();
+          backgroundedSinceLastAck = false;
         } else if (event.type === "session.closed") {
           finalized =
             typeof event.usage?.seconds === "number" &&
             Number.isFinite(event.usage.seconds) &&
             event.usage.seconds >= 0;
-          reportUnexpectedClosure(event.reason);
+          reportUnexpectedClosure(event.reason, event.error?.message);
           options.onEvent(event);
           // Network-side endings can be retried with a fresh call; inactivity
           // and duration limits are intentional and stay ended.
@@ -652,7 +665,7 @@ function createLiveVoice(options: LiveOptions) {
           event.type === "gateway.error" ||
           event.type === "app.error"
         ) {
-          if (event.type === "gateway.session.closing") reportUnexpectedClosure(event.reason);
+          if (event.type === "gateway.session.closing") reportUnexpectedClosure(event.reason, event.error?.message);
           options.onEvent(event);
           return stop();
         }

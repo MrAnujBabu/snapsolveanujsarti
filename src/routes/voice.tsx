@@ -39,7 +39,7 @@ import { SPEECH_SAMPLE_RATE, prefetchSpeech, speakSentence, speechAccessFailure 
 import { LiveSpeechQueue, takeSpeechThoughts } from '@/lib/live-speech-queue';
 import { sarvamAvailable } from '@/lib/sarvam-status';
 import { SARVAM_VOICE, SARVAM_VOICES, SARVAM_VOICE_KEY, isSarvamVoice, resolveSarvamVoice, sarvamFallback, sarvamVoiceLabel, type SarvamVoice } from '@/lib/sarvam-speech';
-import { supabase } from '@/integrations/supabase/client';
+import { getAccessToken } from '@/lib/session-token';
 
 export const Route = createFileRoute("/voice")({
   head: () => ({
@@ -125,14 +125,11 @@ function LiveVoicePage() {
   const batchToken = useRef('');
   useEffect(() => {
     let alive = true;
-    // Sign-in is optional for calls: a host without the database must still open Voice mode.
-    try {
-      void supabase.auth.getSession().then(({ data }) => { if (alive) batchToken.current = data.session?.access_token ?? ''; }).catch(() => undefined);
-      const { data } = supabase.auth.onAuthStateChange((_event, session) => { batchToken.current = session?.access_token ?? ''; });
-      return () => { alive = false; data.subscription.unsubscribe(); };
-    } catch {
-      return () => { alive = false; };
-    }
+    // Sign-in is optional for calls: Voice mode opens without it.
+    const pull = () => { void getAccessToken().then((t) => { if (alive) batchToken.current = t; }); };
+    pull();
+    const timer = window.setInterval(pull, 4 * 60 * 1000);
+    return () => { alive = false; window.clearInterval(timer); };
   }, []);
   const [speechVoice, setSpeechVoice] = useSpeechVoice();
   const [sarvamVoice, setSarvamVoice] = useState<SarvamVoice>(SARVAM_VOICE);
@@ -528,14 +525,14 @@ function LiveVoicePage() {
         <Link to="/" aria-label="Back" className="grid size-9 place-items-center rounded-full hover:bg-muted">
           <ArrowLeft className="size-5" />
         </Link>
-        <div className="min-w-0 flex-1"><h1 className="text-base font-semibold">Voice mode</h1><p className="text-xs text-muted-foreground">Claude {resolveModel(model)?.name}</p></div>
+        <div className="min-w-0 flex-1"><h1 className="text-base font-semibold">Voice mode</h1><p className="text-xs text-muted-foreground">{resolveModel(model)?.name}</p></div>
         <span role="status" className={cn("flex shrink-0 items-center gap-1.5 text-xs", live ? "text-primary" : "text-muted-foreground")}>
           {live && <span className="size-2 animate-pulse rounded-full bg-primary" aria-hidden />}
           {status}
         </span>
         <Sheet>
           <SheetTrigger asChild><Button variant="ghost" size="icon" className="size-9 shrink-0" aria-label="Voice settings and search" title="Voice settings and search">{search ? <Globe className="size-4 text-primary" /> : <SlidersHorizontal className="size-4" />}</Button></SheetTrigger>
-          <SheetContent side="right" className="w-[min(90vw,340px)] overflow-y-auto"><SheetTitle>Voice settings</SheetTitle><SheetDescription>Claude {resolveModel(model)?.name}</SheetDescription>
+          <SheetContent side="right" className="w-[min(90vw,340px)] overflow-y-auto"><SheetTitle>Voice settings</SheetTitle><SheetDescription>{resolveModel(model)?.name}</SheetDescription>
       <div className="mt-6 flex flex-col items-stretch gap-5 text-sm">
         <ModelPicker model={model} effort={effort} onModel={(model) => changeTeaching({ model })} onEffort={(effort) => changeTeaching({ effort })} disabled={teachingLocked} />
         <label className="flex items-center justify-between gap-2"><GraduationCap className="size-4 text-muted-foreground" />Quiz<Switch checked={quiz} disabled={teachingLocked} onCheckedChange={(quiz) => changeTeaching({ quiz })} aria-label="Voice quiz mode" /></label>

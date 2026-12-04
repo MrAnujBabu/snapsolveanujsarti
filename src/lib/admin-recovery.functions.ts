@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import { requireSupabaseAuth } from '@/lib/supabase-auth-middleware';
 import { z } from 'zod';
 import { adminBackupSchema, recoveryItemSchema, canClearRecoveryItem, restorePayload, type RecoveryItem } from './admin-backup';
 import { isDuplicateMemory } from './memory-duplicates';

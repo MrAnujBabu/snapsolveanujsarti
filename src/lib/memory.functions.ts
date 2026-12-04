@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireSupabaseAuth } from "@/lib/supabase-auth-middleware";
 import { canonicalMemoryUrl, isDuplicateMemory } from './memory-duplicates';
 import { ALL_KINDS, type MemoryKind, directImportUrl, capText } from './import-sources';
 import { cleanMemoryText } from './admin-retention';
