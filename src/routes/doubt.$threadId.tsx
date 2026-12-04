@@ -38,6 +38,7 @@ import { DOC_RE, pdfsToText } from "@/lib/pdf-text";
 import { readDeviceFlag, useAutoVerify, useBoldQuestions, useHideChatWidget, useHideTopBar, useStudyTextSize } from '@/lib/quiz-label-preference';
 import { useQuizStart } from '@/hooks/use-quiz-start';
 import { batchRequestHeaders } from '@/lib/batch-request-headers';
+import { isInternalQuizContinuation, isQuizOptionReply, QUIZ_NEXT_MESSAGE, type QuizPhase } from '@/lib/quiz-flow';
 
 const logo = "/icon-192.png";
 
@@ -140,11 +141,17 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
   // Photo reading: Gemini transcribes doubt photos first; the tutor gets the text plus the image.
   const [reading, setReading] = useState(false);
   const readCtrl = useRef<AbortController | null>(null);
-  const sendMessage = async (m: Parameters<typeof rawSend>[0], mode: "quiz" | "solve" = quiz ? "quiz" : "solve") => {
+  const pendingQuizAdvance = useRef(false);
+  const sendMessage = async (m: Parameters<typeof rawSend>[0], mode: "quiz" | "solve" = quiz ? "quiz" : "solve", requestedPhase?: QuizPhase) => {
     let msg = m;
     const files = m && "files" in m && Array.isArray(m.files) ? m.files : [];
     const photos = files.filter((f) => f.mediaType?.startsWith("image/") && f.url.startsWith("data:image/"));
     const text = m && "text" in m && typeof m.text === "string" ? m.text : null;
+    const currentAssistant = messages[messages.length - 1];
+    const quizPhase = mode === "quiz"
+      ? requestedPhase ?? (text && currentAssistant?.role === "assistant" && answerableQuiz(currentAssistant, true, false) && isQuizOptionReply(text) ? "grade" : undefined)
+      : undefined;
+    if (quizPhase === "grade") pendingQuizAdvance.current = true;
     if (mode === "solve" && photos.length && text !== null && !text.includes(PHOTO_OPEN) && readDeviceFlag("snapsolve.photo-reading", true)) {
       const ctrl = new AbortController();
       readCtrl.current = ctrl;
@@ -170,10 +177,10 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
     const prevUser = [...messages].reverse().find((m) => m.role === "user");
     const prevText = prevUser?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ");
     const rag = text ? await buildRagContext(text, prevText) : "";
-    return rawSend(msg, { body: { mode, model, effort, search, batch: readDeviceFlag("snapsolve.batch-context", false), ...(rag ? { rag } : {}) } });
+    return rawSend(msg, { body: { mode, model, effort, search, batch: readDeviceFlag("snapsolve.batch-context", false), ...(rag ? { rag } : {}), ...(quizPhase ? { quizPhase } : {}) } });
   };
   const requestQuizStart = useQuizStart(status === 'ready' && !reading && settingsReady, () => {
-    void sendMessage({ text: "Quiz mode ON — is topic par mujhse NEET practice questions poochho." }, "quiz");
+    void sendMessage({ text: "Quiz mode ON — is topic par mujhse NEET practice questions poochho." }, "quiz", "start");
   });
   const toggleQuiz = (on: boolean) => {
     setQuiz(on);
@@ -246,10 +253,14 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
         const asked = messages[messages.length - 2];
         const askedText = asked?.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ") ?? "";
         const answered = l.parts.some((p) => p.type === "text" && p.text.trim() && !p.text.trim().startsWith("[AI_"));
+        const continueQuiz = pendingQuizAdvance.current && answered && !isResumeText(askedText) && !error;
+        pendingQuizAdvance.current = false;
+        if (continueQuiz) void sendMessage({ text: QUIZ_NEXT_MESSAGE }, "quiz", "next");
         if (answered && !isResumeText(askedText)) recordActivity(quiz ? "quiz" : "doubt", `${threadId}:${l.id}`);
       }
     }
-  }, [status, messages, paused]);
+  }, [status, messages, paused, error, sendMessage]);
+  useEffect(() => { if (error) pendingQuizAdvance.current = false; }, [error]);
   useEffect(() => {
     const up = () => setOnline(true), down = () => setOnline(false);
     setOnline(navigator.onLine);
@@ -287,6 +298,7 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
             </div>
           )}
           {messages.map((m, idx) => {
+            if (m.role === "user" && m.parts.some((part) => part.type === "text" && isInternalQuizContinuation(part.text))) return null;
             const lastTextPartIndex = m.parts.reduce((lastIndex, part, partIndex) => part.type === "text" ? partIndex : lastIndex, -1);
             const answerContext = m.role === "assistant" ? councilInputFor(messages, idx) : null;
             const googleQuestion = m.role === "assistant" ? googleQuestionFor(messages, idx) : "";
