@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileVideo, Loader2, Sparkles, Timer, Upload, X } from 'lucide-react';
+import { FileVideo, Loader2, Timer } from 'lucide-react';
+import { Sparkles, Upload, X } from '@/components/attached-svg-icons';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

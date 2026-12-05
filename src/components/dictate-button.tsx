@@ -1,4 +1,5 @@
-import { AudioLines, Loader2, Mic, Square, X } from "lucide-react";
+import { Loader2, Square } from "lucide-react";
+import { Mic, X } from "@/components/attached-svg-icons";
 import { useEffect, useRef, useState } from "react";
 import { useHydrated, Link } from '@tanstack/react-router';
 import { toast } from "sonner";
@@ -84,5 +85,5 @@ export function DictateButton({ disabled }: { disabled?: boolean }) {
       </> : <Loader2 className="size-4 animate-spin text-muted-foreground" aria-label="Transcribing" />}
     </div>
   );
-  return <PromptInputButton ref={btn} onClick={start} variant="outline" size="sm" className="h-9 w-14 shrink-0 gap-1.5 rounded-full px-2.5" disabled={!hydrated || disabled || state === 'starting'} aria-label="Dictate (voice typing)" tooltip="Bol kar likho">{state === 'starting' ? <Loader2 className="size-4 animate-spin" /> : <><Mic className="size-4" /><AudioLines className="size-3.5" /></>}</PromptInputButton>;
+  return <PromptInputButton ref={btn} onClick={start} variant="outline" size="sm" className="size-9 shrink-0 rounded-full p-0" disabled={!hydrated || disabled || state === 'starting'} aria-label="Dictate (voice typing)" tooltip="Bol kar likho">{state === 'starting' ? <Loader2 className="size-4 animate-spin" /> : <Mic className="size-4" />}</PromptInputButton>;
 }

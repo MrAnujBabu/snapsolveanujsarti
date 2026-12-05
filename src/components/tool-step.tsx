@@ -1,4 +1,5 @@
-import { BookOpen, Check, Loader2, Search, AlertCircle } from "lucide-react";
+import { Check, Loader2, AlertCircle } from "lucide-react";
+import { BookOpen, Search } from "@/components/attached-svg-icons";
 
 type Part = {
   type: string;

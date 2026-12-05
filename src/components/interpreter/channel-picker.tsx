@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Loader2, Search, Clock, ChevronRight, Radio } from 'lucide-react';
+import { Loader2, Clock, Radio } from 'lucide-react';
+import { Search, ChevronRight } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SAVED_CHANNELS, durationSeconds, type ChannelPage, type ChannelVideo } from '@/lib/youtube-channel';

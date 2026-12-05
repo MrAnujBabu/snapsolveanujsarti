@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useServerFn } from '@tanstack/react-start';
-import { Download, ArchiveRestore, Trash2, RefreshCw } from 'lucide-react';
+import { ArchiveRestore, Trash2 } from 'lucide-react';
+import { Download, RefreshCw } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { parseAdminBackup, type AdminBackup } from '@/lib/admin-backup';

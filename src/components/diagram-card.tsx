@@ -1,4 +1,4 @@
-import { Download, PencilLine } from "lucide-react";
+import { Download, PencilLine } from "@/components/attached-svg-icons";
 import { useEffect, useState } from "react";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { SVG_SANITIZE_CONFIG } from "@/lib/diagrams";

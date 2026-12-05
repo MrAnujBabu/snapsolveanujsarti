@@ -1,5 +1,6 @@
 import { useHydrated } from "@tanstack/react-router";
-import { Plus, Sparkles, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
+import { Plus, Sparkles } from "@/components/attached-svg-icons";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

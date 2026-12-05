@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useServerFn } from '@tanstack/react-start';
-import { RefreshCw, Download } from 'lucide-react';
+import { RefreshCw, Download } from '@/components/attached-svg-icons';
 import { listVoiceCalls } from '@/lib/voice-history.functions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

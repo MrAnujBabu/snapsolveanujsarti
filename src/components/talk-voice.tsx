@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Loader2, Mic, Square, Volume2 } from "lucide-react";
+import { Loader2, Square, Volume2 } from "lucide-react";
+import { ArrowLeft, Mic } from "@/components/attached-svg-icons";
 import { Button } from "@/components/ui/button";
 import { recordWav, type Recording } from "@/lib/record-wav";
 import { readTranscript } from "@/lib/transcription";

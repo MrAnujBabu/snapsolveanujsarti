@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifyAiFailure, encodeAiFailure, isConfigurationError, isCreditError } from "@/lib/ai/errors";
+import { classifyAiFailure, encodeAiFailure, hasVisibleTutorReply, isAiRefusalFinish, isConfigurationError, isCreditError } from "@/lib/ai/errors";
 import { extractQuizOptions } from "@/lib/quiz-options";
 
 describe("AI failure classification", () => {
@@ -20,6 +20,19 @@ describe("AI failure classification", () => {
     expect(f.message).toContain("workspace");
     expect(isCreditError(encodeAiFailure(f))).toBe(false);
     expect(isConfigurationError(encodeAiFailure(f))).toBe(true);
+  });
+});
+
+describe("empty tutor responses", () => {
+  it("recognizes normalized and provider-specific refusal finishes", () => {
+    expect(isAiRefusalFinish("content-filter", undefined)).toBe(true);
+    expect(isAiRefusalFinish("stop", "refusal")).toBe(true);
+    expect(isAiRefusalFinish("stop", "end_turn")).toBe(false);
+  });
+  it("only treats non-empty assistant text as a visible reply", () => {
+    expect(hasVisibleTutorReply([{ type: "text", text: "  " }, { type: "reasoning", text: "thinking" }])).toBe(false);
+    expect(hasVisibleTutorReply([{ type: "tool-call" }])).toBe(false);
+    expect(hasVisibleTutorReply([{ type: "text", text: "Q2. Choose the correct answer." }])).toBe(true);
   });
 });
 

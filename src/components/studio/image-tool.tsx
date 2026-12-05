@@ -1,7 +1,8 @@
 import { FieldMic } from '@/components/studio/field-mic';
 import { LabelCheck } from '@/components/studio/label-check';
 import { useEffect, useRef, useState } from 'react';
-import { Download, ImageIcon, Loader2, Square, Wand2 } from 'lucide-react';
+import { ImageIcon, Loader2, Square, Wand2 } from 'lucide-react';
+import { Download } from '@/components/attached-svg-icons';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

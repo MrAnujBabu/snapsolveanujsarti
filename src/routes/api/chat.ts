@@ -10,7 +10,7 @@ import {
 } from "@/lib/ai/run-id";
 
 import { resolveModel, resolveEffort, CLAUDE_OUTPUT_BUDGET, DEFAULT_MODEL } from '@/lib/models';
-import { classifyAiFailure, encodeAiFailure } from '@/lib/ai/errors';
+import { classifyAiFailure, encodeAiFailure, isAiRefusalFinish } from '@/lib/ai/errors';
 import { getAiPause, noteAiSuccess, setAiPause } from '@/lib/ai/pause.server';
 import { loadTeacherMemory, loadAgentBrain } from '@/lib/memory.server';
 import { NCERT_REFERENCE_INSTRUCTION } from '@/lib/agent/ncert-reference-prompt';
@@ -230,8 +230,8 @@ export const Route = createFileRoute("/api/chat")({
           onError: ({ error }) => {
             if (!isAiCancellation(error, request.signal)) console.error('Tutor stream failed', error);
           },
-          onStepFinish: ({ rawFinishReason }) => {
-            if (rawFinishReason === 'refusal') throw new Error('[AI_DENIED] The model declined this request. This request has stopped.');
+          onStepFinish: ({ finishReason, rawFinishReason }) => {
+            if (isAiRefusalFinish(finishReason, rawFinishReason)) throw new Error('[AI_DENIED] The model declined this request. This request has stopped.');
           },
         });
         // Stop aborts the provider fetch; the SDK's result promises then reject with nobody awaiting them,

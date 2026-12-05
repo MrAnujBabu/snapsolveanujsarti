@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Globe } from "lucide-react";
+import { ArrowRight, Globe } from "@/components/attached-svg-icons";
 
 /** Home card for Web Research (Crawl4AI engine + Lovable AI). */
 export function ResearchEntryCard() {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Loader2, TriangleAlert } from 'lucide-react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
+import { TriangleAlert } from '@/components/attached-svg-icons';
 import { postJson } from './studio-shared';
 
 type Item = { label: string; status: 'correct' | 'wrong' | 'misspelled' | 'missing' | 'extra'; note: string };

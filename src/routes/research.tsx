@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, FileSearch, Globe, Network, Table2 } from "lucide-react";
+import { FileSearch, Table2 } from "lucide-react";
+import { ArrowLeft, Globe, Network } from "@/components/attached-svg-icons";
 import { useState } from "react";
 import { rememberSchema, ResearchForm } from "@/components/research/research-forms";
 import { AnswerCard, ErrorNote, ExtractedView, PagesList, ProgressBar, SaveResearch, SearchHits, UsageNote } from "@/components/research/research-results";

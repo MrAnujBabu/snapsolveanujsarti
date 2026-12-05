@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { asciiDigits, readableHindi } from '@/lib/hindi-readability';
 import { useEffect, useId, useMemo, useState } from 'react';
-import { ArrowLeft, ChevronDown, History, PlayCircle, Search, Trash2, Youtube } from 'lucide-react';
+import { PlayCircle, Trash2, Youtube } from 'lucide-react';
+import { ArrowLeft, ChevronDown, History, Search } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { YouTubeTranscriptDownload } from '@/components/youtube-transcript-download';

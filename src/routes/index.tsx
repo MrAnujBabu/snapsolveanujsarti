@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Atom, AudioLines, BookOpen, CalendarDays, FlaskConical, Leaf, Repeat2, Youtube } from "lucide-react";
+import { Atom, CalendarDays, FlaskConical, Leaf, Repeat2, Youtube } from "lucide-react";
+import { ArrowRight, AudioLines, BookOpen } from "@/components/attached-svg-icons";
 import { DoubtSidebar, MobileStudyMenu } from "@/components/doubt-sidebar";
 import { SnapComposer } from "@/components/snap-composer";
 import { compressImage, loadThreads, pendingFirstMessage, type Thread } from "@/lib/threads";

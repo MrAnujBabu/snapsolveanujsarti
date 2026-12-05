@@ -1,4 +1,5 @@
-import { Globe, GraduationCap } from "lucide-react";
+import { GraduationCap } from "lucide-react";
+import { Globe } from "@/components/attached-svg-icons";
 import { ModelPicker } from "@/components/model-picker";
 import { Switch } from "@/components/ui/switch";
 import type { Effort } from "@/lib/models";

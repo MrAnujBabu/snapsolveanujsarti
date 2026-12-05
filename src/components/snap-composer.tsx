@@ -1,4 +1,5 @@
-import { ArrowUp, Camera, FileText, X } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { FileText, Plus, X } from "@/components/attached-svg-icons";
 import type { ChatStatus } from "ai";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
@@ -51,7 +52,7 @@ function SnapButton({ big }: { big?: boolean }) {
   const { openFileDialog } = usePromptInputAttachments();
   return (
     <PromptInputButton onClick={openFileDialog} variant="outline" className="h-9 shrink-0 gap-2 rounded-full px-3" tooltip="Upload photo, PDF or PowerPoint (.pptx)">
-      <Camera className="size-4" />
+      <Plus className="size-4" />
       <span>{big ? "Snap / upload" : "Photo / PDF"}</span>
     </PromptInputButton>
   );

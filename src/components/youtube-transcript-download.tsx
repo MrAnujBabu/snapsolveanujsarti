@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { readableHindi } from '@/lib/hindi-readability';
-import { FileDown } from 'lucide-react';
+import { FileDown } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { downloadBlob } from '@/lib/transcript-export';
 import type { YouTubeResult } from '@/lib/youtube-study-store';

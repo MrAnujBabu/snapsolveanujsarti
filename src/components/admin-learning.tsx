@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useServerFn } from '@tanstack/react-start';
-import { Brain, Check, Loader2, MessageSquareWarning, RefreshCw, ShieldCheck, TrendingDown } from 'lucide-react';
+import { Brain, Check, Loader2, MessageSquareWarning, ShieldCheck, TrendingDown } from 'lucide-react';
+import { RefreshCw } from '@/components/attached-svg-icons';
 import { deleteLesson, listLearning, saveLesson, updateFeedback } from '@/lib/learning/learning.functions';
 import { isStale, lessonVerdict, type Verdict } from '@/lib/learning/lessons';
 import { Button } from '@/components/ui/button';

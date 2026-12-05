@@ -1,5 +1,6 @@
 import { memo, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Loader2, Play, Square, Pause, AudioLines, Languages, ChevronDown, Volume2, VolumeX } from 'lucide-react';
+import { Loader2, Play, Square, Pause, Languages, Volume2, VolumeX } from 'lucide-react';
+import { AudioLines, ChevronDown } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';

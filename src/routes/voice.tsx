@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { ArrowLeft, Copy, Download, Eye, EyeOff, FileDown, FileText, FileType, Gauge, GraduationCap, Globe, Maximize2, MessageSquare, Mic, MicOff, Minimize2, Paperclip, Pause, PhoneOff, Phone, SendHorizontal, Upload, Volume2, X, SlidersHorizontal, Timer, Play } from "lucide-react";
+import { Eye, EyeOff, FileType, Gauge, GraduationCap, Maximize2, MicOff, Minimize2, Paperclip, Pause, PhoneOff, Phone, SendHorizontal, Volume2, SlidersHorizontal, Timer, Play } from "lucide-react";
+import { ArrowLeft, Copy, Download, FileDown, FileText, Globe, MessageSquare, Mic, Upload, X } from "@/components/attached-svg-icons";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";

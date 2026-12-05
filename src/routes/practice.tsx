@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowLeft, BookOpenText, ImagePlus, Layers, ListOrdered, PartyPopper, ScanSearch } from 'lucide-react';
+import { ImagePlus, Layers, ListOrdered, PartyPopper, ScanSearch } from 'lucide-react';
+import { ArrowLeft, BookOpenText } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AssistantAnswer } from '@/components/assistant-answer';

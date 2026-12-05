@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, Wand2 } from 'lucide-react';
+import { Wand2 } from 'lucide-react';
+import { ArrowRight } from '@/components/attached-svg-icons';
 import { STUDIO_TOOLS, enabledStudioTools, useStudioToolSwitches } from '@/lib/studio-tools';
 
 function useEnabledTools() {

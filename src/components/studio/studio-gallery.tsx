@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, Clapperboard, Clock, Download, ImageIcon, Loader2, Sparkles, Trash2 } from 'lucide-react';
+import { Clapperboard, Clock, ImageIcon, Loader2, Trash2 } from 'lucide-react';
+import { AlertTriangle, Download, Sparkles } from '@/components/attached-svg-icons';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';

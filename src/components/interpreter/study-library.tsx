@@ -1,4 +1,5 @@
-import { History, Trash2, PlayCircle, Download } from 'lucide-react';
+import { Trash2, PlayCircle } from 'lucide-react';
+import { History, Download } from '@/components/attached-svg-icons';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import type { LibraryEntry } from '@/lib/youtube-study-store';

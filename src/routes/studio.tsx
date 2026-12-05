@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowLeft, Clapperboard, ImageIcon, Sparkles } from 'lucide-react';
+import { Clapperboard, ImageIcon } from 'lucide-react';
+import { ArrowLeft, Sparkles } from '@/components/attached-svg-icons';
 import { useState } from 'react';
 import { ImageTool } from '@/components/studio/image-tool';
 import { AnimationTool } from '@/components/studio/animation-tool';

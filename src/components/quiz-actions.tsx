@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Download, FileText, FolderOpen, Lightbulb, Save, SkipForward, Square, Timer } from "lucide-react";
+import { FolderOpen, Lightbulb, Save, SkipForward, Square, Timer } from "lucide-react";
+import { Download, FileText } from "@/components/attached-svg-icons";
 import { useQuizTimerPreference } from '@/lib/quiz-timer-preference';
 import { MessageResponse } from "@/components/ai-elements/message";
 import { normalizeMath } from "@/lib/math-format";

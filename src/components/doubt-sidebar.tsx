@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { History, Plus, Trash2, BookOpen, AudioLines, Menu, FileDown, PanelLeftClose, PanelLeftOpen, Search, Youtube, CalendarDays, Globe } from "lucide-react";
+import { Trash2, PanelLeftClose, PanelLeftOpen, Youtube, CalendarDays } from "lucide-react";
+import { History, Plus, BookOpen, AudioLines, Menu, FileDown, Search, Globe } from "@/components/attached-svg-icons";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { deleteThread, loadThreads, type Thread } from "@/lib/threads";

@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { Check, ChevronUp } from "lucide-react";
+import { ChevronDown } from "@/components/attached-svg-icons";
 
 import { cn } from "@/lib/utils";
 

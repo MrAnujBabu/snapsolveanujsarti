@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { Download, Upload, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
+import { Download, Upload } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { exportStudy, importStudy, parseStudyBackup } from '@/lib/backup';
 import { clearThreadMedia } from '@/lib/threads';

@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { AlertCircle, Check, ChevronRight, Copy, Download, ExternalLink, FileText, Globe, Layers, MessageSquarePlus, Sparkles, Square } from "lucide-react";
+import { AlertCircle, Check, ExternalLink, Layers, Square } from "lucide-react";
+import { ChevronRight, Copy, Download, FileText, Globe, MessageSquarePlus, Sparkles } from "@/components/attached-svg-icons";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { MessageResponse } from "@/components/ai-elements/message";

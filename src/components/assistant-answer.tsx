@@ -1,4 +1,5 @@
-import { BookOpen, ChevronRight, ExternalLink, Search } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { BookOpen, ChevronRight, Search } from "@/components/attached-svg-icons";
 import { MessageResponse } from "@/components/ai-elements/message";
 import { DiagramCard } from "@/components/diagram-card";
 import { isRenderableSvg, splitDiagrams } from "@/lib/diagrams";

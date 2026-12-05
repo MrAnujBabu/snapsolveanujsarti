@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { Check, Loader2, Square, Ear, BookOpenText, Languages, ShieldCheck, Link2, ChevronDown } from 'lucide-react';
+import { Check, Loader2, Square, Ear, Languages, ShieldCheck, Link2 } from 'lucide-react';
+import { BookOpenText, ChevronDown } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import type { RunState } from '@/lib/interpret-client';

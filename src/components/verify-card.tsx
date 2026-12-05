@@ -1,4 +1,5 @@
-import { AlertTriangle, Check, ChevronDown, ExternalLink, HelpCircle, Loader2, MessageSquareReply, RotateCcw, ShieldCheck, Square, X } from 'lucide-react';
+import { Check, ExternalLink, HelpCircle, Loader2, MessageSquareReply, ShieldCheck, Square } from 'lucide-react';
+import { AlertTriangle, ChevronDown, RotateCcw, X } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { MessageResponse } from '@/components/ai-elements/message';
 import { normalizeMath } from '@/lib/math-format';

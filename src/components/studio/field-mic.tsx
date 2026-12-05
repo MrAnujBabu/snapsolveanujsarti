@@ -1,4 +1,5 @@
-import { Loader2, Mic, Square } from 'lucide-react';
+import { Loader2, Square } from 'lucide-react';
+import { Mic } from '@/components/attached-svg-icons';
 import { useEffect, useRef, useState } from 'react';
 import { useHydrated } from '@tanstack/react-router';
 import { toast } from 'sonner';

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useServerFn } from '@tanstack/react-start';
-import { KeyRound, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import { KeyRound } from '@/components/attached-svg-icons';
 import { listAiKeys, saveAiKey, deleteAiKey, testAiKey } from '@/lib/ai-keys/ai-keys.functions';
 import { PROVIDERS, checkKeyShape, type ProviderInfo } from '@/lib/ai-keys/catalog';
 import { Button } from '@/components/ui/button';

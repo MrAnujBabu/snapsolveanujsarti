@@ -3,7 +3,8 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { isReadOutcome } from "@/lib/crawl4ai/read-outcome";
 import { logRead } from "@/lib/reader-log";
-import { ArrowLeft, FileDown, FileText, PanelBottomOpen, Pause, Play, ScanText } from "lucide-react";
+import { PanelBottomOpen, Pause, Play, ScanText } from "lucide-react";
+import { ArrowLeft, FileDown, FileText } from "@/components/attached-svg-icons";
 import { RESUME_TEXT, isConnectionError, isResumeText, pausedKey } from "@/lib/chat-resume";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -27,7 +28,7 @@ import { restoreDocs, stripDocs } from "@/lib/doc-store";
 import { parseCards, recordResults } from "@/lib/srs";
 import { recordActivity } from "@/lib/study-stats";
 import { DEFAULT_MODEL, upgradedTutorPreference, type Effort } from '@/lib/models';
-import { displayAiError, isCreditError, isConfigurationError } from '@/lib/ai/errors';
+import { displayAiError, hasVisibleTutorReply, isCreditError, isConfigurationError } from '@/lib/ai/errors';
 import { Button } from '@/components/ui/button';
 import { QuizActions } from "@/components/quiz-actions";
 import { buildRagContext } from "@/lib/rag/context";
@@ -38,7 +39,7 @@ import { DOC_RE, pdfsToText } from "@/lib/pdf-text";
 import { readDeviceFlag, useAutoVerify, useBoldQuestions, useHideChatWidget, useHideTopBar, useStudyTextSize } from '@/lib/quiz-label-preference';
 import { useQuizStart } from '@/hooks/use-quiz-start';
 import { batchRequestHeaders } from '@/lib/batch-request-headers';
-import { isInternalQuizContinuation, isQuizOptionReply, QUIZ_NEXT_MESSAGE, type QuizPhase } from '@/lib/quiz-flow';
+import { isInternalQuizContinuation, QUIZ_NEXT_MESSAGE, resolveQuizPhase, type QuizPhase } from '@/lib/quiz-flow';
 
 const logo = "/icon-192.png";
 
@@ -148,9 +149,8 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
     const photos = files.filter((f) => f.mediaType?.startsWith("image/") && f.url.startsWith("data:image/"));
     const text = m && "text" in m && typeof m.text === "string" ? m.text : null;
     const currentAssistant = messages[messages.length - 1];
-    const quizPhase = mode === "quiz"
-      ? requestedPhase ?? (text && currentAssistant?.role === "assistant" && answerableQuiz(currentAssistant, true, false) && isQuizOptionReply(text) ? "grade" : undefined)
-      : undefined;
+    const hasCurrentQuestion = currentAssistant?.role === "assistant" && !!answerableQuiz(currentAssistant, true, false);
+    const quizPhase = resolveQuizPhase(mode, text, hasCurrentQuestion, requestedPhase);
     if (quizPhase === "grade") pendingQuizAdvance.current = true;
     if (mode === "solve" && photos.length && text !== null && !text.includes(PHOTO_OPEN) && readDeviceFlag("snapsolve.photo-reading", true)) {
       const ctrl = new AbortController();
@@ -351,6 +351,11 @@ function ChatWindow({ threadId, initialMessages }: { threadId: string; initialMe
                   if (p.type.startsWith("tool-")) return <ToolStep key={i} part={p as never} />;
                   return null;
                 })}
+                {m.role === 'assistant' && !(busy && m.id === last?.id) && !error && !hasVisibleTutorReply(m.parts) && (
+                  <p role="status" className="text-sm text-muted-foreground">
+                    Tutor ne is request ka jawab nahi de paaya. Apna agla sawaal ya topic bhejo.
+                  </p>
+                )}
               </MessageContent>
               {m.role === "assistant" && !busy && (() => {
                 const answer = answerTextFor(messages, idx);

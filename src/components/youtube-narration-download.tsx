@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, Loader2, Square } from 'lucide-react';
+import { Loader2, Square } from 'lucide-react';
+import { Download } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 import { type YouTubeVoiceEngine } from '@/lib/youtube-speech';
 import { fetchDubAudio } from '@/lib/youtube-audio';

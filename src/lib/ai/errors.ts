@@ -1,4 +1,10 @@
 export type AiFailure = { kind: 'credits' | 'denied' | 'configuration' | 'error'; message: string; status: number };
+export function isAiRefusalFinish(finishReason: string | undefined, rawFinishReason: string | undefined) {
+  return finishReason === 'content-filter' || rawFinishReason === 'refusal';
+}
+export function hasVisibleTutorReply(parts: readonly { type: string; text?: string }[]) {
+  return parts.some((part) => part.type === 'text' && typeof part.text === 'string' && part.text.trim().length > 0);
+}
 const KEY_REGISTRY_TYPES = ['lovable_api_key_not_registered', 'lovable_api_key_registry_lookup_failed'];
 const KEY_REGISTRY_MESSAGE = /LOVABLE_API_KEY is not registered|not registered for this project|AI key is out of date for this workspace/i;
 export const STALE_KEY_MESSAGE = "This site's AI key is out of date for this workspace (for example after a workspace move). Update the key on the hosting site; this is not a credit-balance error.";

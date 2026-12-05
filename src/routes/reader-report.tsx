@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Copy, Search, Trash2 } from "lucide-react";
+import { ArrowUpRight, Trash2 } from "lucide-react";
+import { ArrowLeft, Copy, Search } from "@/components/attached-svg-icons";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";

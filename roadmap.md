@@ -1,14 +1,26 @@
 # Roadmap
+- [x] Inspect and sync the merged GitHub changes from the last 12 hours (PR #18)
+- [x] Show the correct quiz answer and explanation before advancing to the next question (#18)
+- [x] Connect Firecrawl, GitHub API, Parallel, and Perplexity in the moved workspace
+- [x] Fix blank tutor replies after students answer quiz questions from an uploaded paper
 - [x] Connect Firecrawl, Parallel, and Perplexity (user requested all three)
 - [x] Reconnect Firecrawl, Parallel, and Perplexity in the new workspace
 - [x] Connect user's own Supabase backend
 - [x] Repair refreshed Supabase server-key binding and resolve the reported error
-- [ ] Replace Lovable Auth with the user's own Supabase Auth (users confirmed re-register/reset; in progress)
-- [ ] Apply schema + agent-memory bucket to that backend
-- [ ] Import existing data (waiting on exports)
+- [x] Replace Lovable Auth with the user's own Supabase Auth (sign-in form round-trips to the user's Supabase and returns its real responses)
+- [ ] User signs in at /admin and /batch with an authorized Supabase session to confirm admin data; the provided login attempt did not establish a session
+- [x] Apply schema + agent-memory bucket to that backend (all tables present; agent-memory and studio-temp buckets exist)
+- [x] Import existing data (data already in place in user's Supabase: 155 tests, 94 memory items, 4 NCERT snippets, 9 courses, 8 notes)
 - [x] Add OpenAI as an optional chat and voice tutor model while preserving Claude and existing settings
 - [x] Connect Firecrawl, Parallel, and Perplexity in the newest workspace
 - [x] Confirm official Git Sync cannot link the existing repository; use a GitHub API pull request instead
 - [x] Connect Firecrawl, Parallel, and Perplexity in the latest workspace
 - [x] Diagnose Voice mode failures from the uploaded call report; improve screen-lock and credit-limit error messages without extending paid calls
-- [ ] Add verified Voice mode changes to the existing GitHub repository MrAnujBabu/snapsolveanujsarti (not a new Git Sync repository)
+- [x] Match the mobile composer to the screenshots: use the uploaded Plus SVG for upload and show one microphone; verify image preview and Voice Mode
+- [ ] Open a PR for the mobile composer fix in MrAnujBabu/snapsolveanujsarti (no matching remote branch exists yet)
+- [x] Connect Perplexity, Firecrawl, and Parallel in the current workspace (all three linked, Lovable-managed, gateway-backed)
+- [ ] Add Sarvam API key and test live Sarvam speech (deferred by the user until later; backup voice remains available meanwhile)
+- [x] Check the latest GitHub changes; merged PR #18 is already present in this project
+- [x] Update the screenshot-selected home composer controls: Plus SVG upload and a single microphone button
+- [x] Integrate all useful SVGs from both uploaded archives as-is in Lovable's native icon style throughout the app, verify end to end, then prepare the changes for Git
+- [x] Connect Firecrawl, GitHub API, Parallel, and Perplexity in the newly moved workspace

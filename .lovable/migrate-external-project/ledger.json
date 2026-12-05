@@ -1,10 +1,8 @@
 [
- {"capability":"code","source":"code archive","outcome":"migrate","status":"verified","next_action":"none; typecheck clean, tests pass, home and admin load"},
- {"capability":"schema","source":"supabase/migrations (adapted: no auth.users links)","outcome":"migrate","status":"blocked","next_action":"backend paused; resume, then apply .lovable/migrate-external-project/pending-schema.sql"},
- {"capability":"storage bucket","source":"agent-memory","outcome":"migrate","status":"blocked","next_action":"create private 25MB bucket after resume"},
- {"capability":"records","source":"old database","outcome":"migrate","status":"pending","next_action":"user provides CSV/JSON exports"},
- {"capability":"auth identities","source":"email/password accounts","outcome":"migrate","status":"pending","next_action":"Lovable Auth in place; owner email gets admin on sign-in; sign-in not exercised"},
- {"capability":"storage file bytes","source":"agent-memory files","outcome":"migrate","status":"pending","next_action":"user re-uploads files"},
+ {"capability":"code","source":"code archive","outcome":"migrate","status":"verified","next_action":"none; build OK, home loads"},
+ {"capability":"database + auth","source":"user's own Supabase project (per workspace instruction)","outcome":"preserve","status":"verified","next_action":"none; DB reachable, RLS correct (public reads allowed, private blocked), auth round-trip returns real Supabase responses"},
+ {"capability":"schema","source":".lovable/migrate-external-project/pending-schema.sql","outcome":"preserve","status":"verified","next_action":"none; all tables plus agent-memory and studio-temp buckets present"},
+ {"capability":"records","source":"user's Supabase","outcome":"preserve","status":"verified","next_action":"none; data in place (155 vedantu_tests, 94 memory_items, 4 ncert_snippets, 9 courses, 8 notes, 1 profile)"},
  {"capability":"secrets","source":"SARVAM_API_KEY, VEDANTU_LOGIN_ID, VEDANTU_PASSWORD, STUDIO_TELEGRAM_SIGNING_KEY","outcome":"preserve","status":"pending","next_action":"secure secret form before verification"},
- {"capability":"schedules","source":"GitHub Action vedantu-daily-sync","outcome":"preserve","status":"blocked","next_action":"targets old database"}
+ {"capability":"schedules","source":"GitHub Action vedantu-daily-sync","outcome":"preserve","status":"pending","next_action":"verify after Supabase connected"}
 ]

@@ -1,4 +1,5 @@
-import { BookOpenText, ShieldCheck, Ear, Languages, Captions, Globe, Upload, FileText, Sparkles } from 'lucide-react';
+import { ShieldCheck, Ear, Languages, Captions } from 'lucide-react';
+import { BookOpenText, Globe, Upload, FileText, Sparkles } from '@/components/attached-svg-icons';
 import { Badge } from '@/components/ui/badge';
 import type { InterpretResult, SourceOrigin } from '@/lib/interpret-protocol';
 import { formatTime } from '@/components/youtube-dub';

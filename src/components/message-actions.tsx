@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Clapperboard, Copy, ImageIcon, MoreHorizontal, Share2, Square, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
+import { Check, Clapperboard, ImageIcon, Square, Volume2 } from "lucide-react";
+import { Copy, MoreHorizontal, Share2, ThumbsDown, ThumbsUp } from "@/components/attached-svg-icons";
 import { toast } from "sonner";
 import { useNavigate } from "@tanstack/react-router";
 import { studioTopicFrom, useStudioTool } from "@/lib/studio-tools";

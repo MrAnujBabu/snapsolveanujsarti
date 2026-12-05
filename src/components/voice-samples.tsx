@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, Pause, Play, RotateCcw } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
+import { Download, RotateCcw } from '@/components/attached-svg-icons';
 import { Button } from '@/components/ui/button';
 
 type VoiceSample = { id: string; name: string; url?: string };
