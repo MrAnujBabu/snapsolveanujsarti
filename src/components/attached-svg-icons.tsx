@@ -1,5 +1,4 @@
 import { forwardRef, type SVGProps } from "react";
-import sprite from "@/assets/snapsolve-lovable-icons.svg.asset.json";
 import { cn } from "@/lib/utils";
 
 type SvgSymbol =
@@ -76,7 +75,7 @@ function makeIcon(symbol: SvgSymbol, displayName: string) {
         focusable="false"
         {...props}
       >
-        <use href={`${sprite.url}#${symbol}`} />
+        <use href={`/snapsolve-lovable-icons.svg#${symbol}`} />
       </svg>
     );
   });

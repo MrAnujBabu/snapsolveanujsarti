@@ -36,4 +36,4 @@ use the editor.
 - Keep Vercel's Nitro preset in a separate Vite config so the default Lovable build stays host-independent.
 
 - App sign-in uses the connected Supabase Auth; protected server functions verify its bearer tokens, and admin access is decided by public.user_roles. Why: the user selected their own Supabase as the app identity provider instead of the Lovable Auth tenant.
-- Render matching uploaded interface icons through the shared attached-SVG wrapper and sprite; keep Lucide for symbols without a clear match. Why: preserve the supplied Lovable SVG artwork consistently across the app without forcing unrelated shapes.
+- Render matching uploaded interface icons through the shared attached-SVG wrapper and a same-origin static sprite; keep Lucide for symbols without a clear match. Why: make the supplied SVGs load on both Lovable and Vercel without relying on Lovable-only asset routes.
